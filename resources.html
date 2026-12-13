@@ -14,7 +14,9 @@ body,button,input{font-family:'Segoe UI',Tahoma,Arial,sans-serif}
 
 :root { --cream:#F5EAD8; --cream2:#EFE3CF; --line:#E2D3BA; --ink:#201E1D; --muted:#6A615A; --rust:#A24A17; --orange:#F0A26B; --char:#201E1D; }
 * { box-sizing:border-box; }
-html, body { margin:0; background:var(--cream2); color:var(--ink); font-family:'Segoe UI', Tahoma, Arial, sans-serif; }
+@font-face { font-family:'Selawik'; src:url(assets/Selawik-Regular.ttf) format('truetype'); font-weight:400; font-display:swap; }
+@font-face { font-family:'Selawik'; src:url(assets/Selawik-Bold.ttf) format('truetype'); font-weight:600 800; font-display:swap; }
+html, body { margin:0; background:var(--cream2); color:var(--ink); font-family:'Selawik', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; }
 button { font:inherit; }
 .topbar { position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; padding:10px 18px;
   background:rgba(245,234,216,.95); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); font-size:14px; }
@@ -31,7 +33,7 @@ button { font:inherit; }
 .hero a { background:var(--orange); color:var(--char); text-decoration:none; font-weight:700; border-radius:999px; padding:11px 20px; white-space:nowrap; }
 .head { display:grid; grid-template-columns:1fr 220px; gap:24px; padding:26px 24px 10px; color:var(--muted); font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
 .list { display:flex; flex-direction:column; gap:12px; }
-.row { background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px 24px; display:grid; grid-template-columns:1fr 220px; gap:24px; align-items:center; position:relative; }
+.row { scroll-margin-top:70px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px 24px; display:grid; grid-template-columns:1fr 220px; gap:24px; align-items:center; position:relative; }
 .row::before { content:""; position:absolute; left:0; top:18px; bottom:18px; width:4px; border-radius:0 4px 4px 0; background:var(--c); }
 .time b { display:block; font-size:20px; font-weight:800; }
 .time span { color:var(--muted); font-size:13px; }
@@ -154,7 +156,7 @@ footer { text-align:center; color:var(--muted); font-size:13px; margin-top:32px;
   <div class="sec"><h2>Sessions</h2><span>Decks, recordings and resources from each session</span></div>
   <div class="head"><span>Session &amp; speaker</span><span>Deck &amp; resources</span></div>
   <section class="list">
-<article class="row" data-key="keynote" style="--c:#4338CA">
+<article class="row" id="s-keynote" data-key="keynote" style="--c:#4338CA">
   <div class="main">
     <span class="topic">Keynote</span>
     <h3>Post-Ignite Keynote</h3>
@@ -168,7 +170,7 @@ footer { text-align:center; color:var(--muted); font-size:13px; margin-top:32px;
   </div>
   
 </article>
-<article class="row" data-key="copilot" style="--c:#0F6CBD">
+<article class="row" id="s-copilot" data-key="copilot" style="--c:#0F6CBD">
   <div class="main">
     <span class="topic">Delegate</span>
     <h3>Copilot Ignite Updates</h3>
@@ -182,7 +184,7 @@ footer { text-align:center; color:var(--muted); font-size:13px; margin-top:32px;
   </div>
   
 </article>
-<article class="row featured" data-key="cowork" style="--c:#0F6CBD">
+<article class="row featured" id="s-cowork" data-key="cowork" style="--c:#0F6CBD">
   <div class="main">
     <span class="topic">Delegate</span>
     <h3>Cowork Ignite Updates</h3>
@@ -196,7 +198,7 @@ footer { text-align:center; color:var(--muted); font-size:13px; margin-top:32px;
   </div>
   <div class="videos"><figure class="vid" data-i="0"><div class="screen"><div class="vposter"><span class="vplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><b>Recording coming soon</b></div></div><figcaption><span>Prepare an out-of-office handoff</span><button type="button" class="fsb" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></figcaption></figure><figure class="vid" data-i="1"><div class="screen"><div class="vposter"><span class="vplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><b>Recording coming soon</b></div></div><figcaption><span>Build and share a team app</span><button type="button" class="fsb" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></figcaption></figure></div>
 </article>
-<article class="row" data-key="studio" style="--c:#0B7A70">
+<article class="row" id="s-studio" data-key="studio" style="--c:#0B7A70">
   <div class="main">
     <span class="topic">Build &amp; automate</span>
     <h3>Copilot Studio</h3>
@@ -210,7 +212,7 @@ footer { text-align:center; color:var(--muted); font-size:13px; margin-top:32px;
   </div>
   
 </article>
-<article class="row" data-key="autopilot" style="--c:#0F6CBD">
+<article class="row" id="s-autopilot" data-key="autopilot" style="--c:#0F6CBD">
   <div class="main">
     <span class="topic">Delegate</span>
     <h3>Autopilot Ignite Updates</h3>
@@ -224,7 +226,7 @@ footer { text-align:center; color:var(--muted); font-size:13px; margin-top:32px;
   </div>
   
 </article>
-<article class="row" data-key="a365" style="--c:#6B4FBB">
+<article class="row" id="s-a365" data-key="a365" style="--c:#6B4FBB">
   <div class="main">
     <span class="topic">Govern &amp; measure</span>
     <h3>Agent 365 Ignite Updates</h3>
@@ -238,7 +240,7 @@ footer { text-align:center; color:var(--muted); font-size:13px; margin-top:32px;
   </div>
   
 </article>
-<article class="row" data-key="leader" style="--c:#2E8540">
+<article class="row" id="s-leader" data-key="leader" style="--c:#2E8540">
   <div class="main">
     <span class="topic">Govern &amp; measure</span>
     <h3>Agent 365 Business Analytics</h3>
@@ -252,7 +254,7 @@ footer { text-align:center; color:var(--muted); font-size:13px; margin-top:32px;
   </div>
   
 </article>
-<article class="row" data-key="cost" style="--c:#2E8540">
+<article class="row" id="s-cost" data-key="cost" style="--c:#2E8540">
   <div class="main">
     <span class="topic">Govern &amp; measure</span>
     <h3>Cost Management Center</h3>
@@ -266,7 +268,7 @@ footer { text-align:center; color:var(--muted); font-size:13px; margin-top:32px;
   </div>
   
 </article>
-<article class="row" data-key="partner" style="--c:#475569">
+<article class="row" id="s-partner" data-key="partner" style="--c:#475569">
   <div class="main">
     <span class="topic">Partner</span>
     <h3>Insight&#x27;s Client Zero: AI Transformation Journey</h3>
@@ -280,7 +282,7 @@ footer { text-align:center; color:var(--muted); font-size:13px; margin-top:32px;
   </div>
   
 </article>
-<article class="row" data-key="closing" style="--c:#A24A17">
+<article class="row" id="s-closing" data-key="closing" style="--c:#A24A17">
   <div class="main">
     <span class="topic">Closing</span>
     <h3>Closing: The three questions, answered</h3>
